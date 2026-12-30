@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>无机及分析化学 · 全面知识点精讲 × 严谨题库复习站</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">⚗️</div>
+        <div>
+          <div class="brand-title">无机及分析化学</div>
+          <div class="brand-sub">72学时 · 题知分离精讲站</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span><span>复习总览大厅</span>
+        </button>
+        <div class="nav-group-label">知识体系（独立精讲）</div>
+        <button class="nav-item" data-view="knowledge">
+          <span class="nav-icon">📚</span><span>全面知识点精讲</span>
+          <span class="nav-badge" id="navChapterBadge">10</span>
+        </button>
+        <button class="nav-item" data-view="flashcard">
+          <span class="nav-icon">🗂️</span><span>公式与概念闪卡</span>
+          <span class="nav-badge" id="navFlashBadge">0</span>
+        </button>
+        <div class="nav-group-label">题库实战（严谨解析）</div>
+        <button class="nav-item" data-view="practice">
+          <span class="nav-icon">✏️</span><span>分章分型刷题</span>
+          <span class="nav-badge" id="navTotalBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="exam">
+          <span class="nav-icon">🧪</span><span>期末真题模拟考</span>
+          <span class="nav-badge accent">4套</span>
+        </button>
+        <button class="nav-item" data-view="mistakes">
+          <span class="nav-icon">📌</span><span>错题本与收藏</span>
+          <span class="nav-badge warn" id="navMistakeBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-mini">
+          <div class="progress-mini-head">
+            <span>知识点打卡</span>
+            <span id="sidebarKpText">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill kp-fill" id="sidebarKpFill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="progress-mini">
+          <div class="progress-mini-head">
+            <span>题库掌握度</span>
+            <span id="sidebarProgressText">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="sidebar-footer-actions">
+          <button class="btn-ghost-sm" id="exportProgressBtn" title="导出学习进度 JSON 文件">💾 导出</button>
+          <button class="btn-ghost-sm" id="importProgressBtn" title="导入之前备份的 JSON 进度">📂 恢复</button>
+          <button class="btn-ghost-sm danger" id="resetProgressBtn" title="清空所有本地记录">重置</button>
+        </div>
+        <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" title="展开菜单">☰</button>
+          <button class="back-btn" id="topbarBackBtn" style="display:none;" title="返回大厅">← 返回大厅</button>
+          <h1 class="page-heading" id="pageHeading">复习总览大厅</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearch" placeholder="搜知识点或题目（如 胶团、能斯特、混合碱、水硬度、有效数字）..." />
+          </div>
+          <button class="icon-btn" id="themeToggle" title="切换浅色 / 深色护眼模式">🌙</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- View 1: Dashboard -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero-card">
+            <div class="hero-tag">西北农林科技大学 · 72学时《无机及分析化学》2025 考纲适配版</div>
+            <h2 class="hero-title">知识点与题库清晰分离：先把核心吃透，再把每道题算稳</h2>
+            <p class="hero-desc" id="heroDesc">
+              严格对照 <strong>2025.9.22 72学时教学内容说明</strong>、全套 PPT 课件与 25 秋复习讲义打造：<strong>「📚 全面知识点精讲」</strong>明确区分必考重点与自学免考范围，内置公式速查卡与易错避坑；<strong>「✏️ 分章分型刷题」</strong>完整收录各章精练、期中复习与 <strong>4 套期末经典真题</strong>，每道题均配逐项辨析或分步定量推导。
+            </p>
+            <div class="hero-actions">
+              <button class="btn-primary" id="btnHeroKnowledge">📚 先学全面知识点</button>
+              <button class="btn-emerald" id="btnHeroPractice">✏️ 进入题库刷题</button>
+              <button class="btn-amber" id="btnHeroExam">🧪 4套期末真题模拟</button>
+              <button class="btn-outline-light" id="btnHeroFlash">🗂️ 必背公式闪卡</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">知识点模块 / 打卡</div>
+              <div class="stat-value accent" id="statKp">--</div>
+              <div class="stat-sub" id="statKpSub">10 大核心考试章节</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">题库总量 / 已掌握</div>
+              <div class="stat-value" id="statTotal">--</div>
+              <div class="stat-sub" id="statMasteredPct">总掌握度 0%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">客观题正确率</div>
+              <div class="stat-value success" id="statAccuracy">--</div>
+              <div class="stat-sub" id="statObjDone">已判分 0 道客观题</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">错题本 / 重点收藏</div>
+              <div class="stat-value warn" id="statMistakes">0</div>
+              <div class="stat-sub" id="statBookmarks">已收藏 0 题</div>
+            </div>
+          </div>
+
+          <!-- Dual Split Overview Banner -->
+          <div class="split-guide-grid">
+            <div class="split-card knowledge-card">
+              <div class="split-card-head">
+                <span class="split-badge blue">模块 A · 知识精讲区</span>
+                <h3>📚 全面知识点与 2025 考纲聚焦</h3>
+              </div>
+              <p>完整梳理 10 大考试章节的概念定义、公式适用条件、对比表与易错陷阱，每一章顶部清晰列出<strong>「🔥 必考重点」</strong>与<strong>「ℹ️ 教学说明自学免考项」</strong>，助你把精力精准花在刀刃上。</p>
+              <div class="split-card-actions">
+                <button class="btn-primary-sm" id="btnSplitKnowledge">进入知识点精讲 →</button>
+                <button class="btn-soft-sm" id="btnSplitMustOnly">只看 🔥 必考核心</button>
+              </div>
+            </div>
+            <div class="split-card practice-card">
+              <div class="split-card-head">
+                <span class="split-badge emerald">模块 B · 严谨刷题区</span>
+                <h3>✏️ 随堂精练 × 期中复习 × 4套期末真题</h3>
+              </div>
+              <p>涵盖单选、判断、交互式填空、综合计算与命名配平 4 大题型。选择题<strong>逐项剖析错误原因</strong>，计算题严格按<strong>公式条件 → 代入单位 → 有效数字</strong>分步书写，绝不跳步。</p>
+              <div class="split-card-actions">
+                <button class="btn-emerald-sm" id="btnSplitPractice">开始顺序刷题 →</button>
+                <button class="btn-soft-sm" id="btnSplitCalc">专攻计算大题</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Past Final Exams Quick Launch -->
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h3>🏆 期末经典真题直通车（4 套完整原卷 + 严谨解析）</h3>
+                <p class="section-sub">可直接逐题精刷，也可进入模拟考场限时全真演练</p>
+              </div>
+            </div>
+            <div class="exam-quick-grid" id="dashboardExamGrid"></div>
+          </div>
+
+          <!-- Question Types Hub -->
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h3>🎯 按题型专项突破</h3>
+                <p class="section-sub">针对不同题型定制专属交互与严谨判分解析</p>
+              </div>
+            </div>
+            <div class="type-hub-grid" id="dashboardTypeGrid"></div>
+          </div>
+
+          <!-- 10 Chapters Dual-Action Matrix -->
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h3>📖 10 大考试章节导航（知识点 / 刷题一键直达）</h3>
+                <p class="section-sub">每章提供独立「看知识点」与「刷本章题」双入口，进度分别追踪</p>
+              </div>
+            </div>
+            <div class="chapter-matrix" id="dashboardChapterMatrix"></div>
+          </div>
+        </section>
+
+        <!-- View 2: Dedicated Knowledge Points Center -->
+        <section class="view" id="view-knowledge">
+          <div class="knowledge-layout">
+            <aside class="kp-sidebar" id="kpSidebar">
+              <div class="kp-sidebar-head">
+                <h3>📚 10 章知识目录</h3>
+                <div class="kp-filter-pills">
+                  <button class="pill-btn active" data-kp-filter="all">全部考点</button>
+                  <button class="pill-btn" data-kp-filter="must">🔥 仅必考</button>
+                  <button class="pill-btn" data-kp-filter="high">⭐ 必考+重点</button>
+                </div>
+              </div>
+              <div class="kp-toc-list" id="kpTocList"></div>
+            </aside>
+
+            <div class="kp-main" id="kpMain">
+              <!-- Rendered dynamically by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- View 3: Dedicated Question Bank Practice -->
+        <section class="view" id="view-practice">
+          <div class="practice-toolbar">
+            <div class="filter-row">
+              <label class="filter-item">
+                <span>章节</span>
+                <select id="filterChapter"></select>
+              </label>
+              <label class="filter-item">
+                <span>题型</span>
+                <select id="filterType">
+                  <option value="all">全部题型</option>
+                  <option value="mcq">单项选择题</option>
+                  <option value="tf">判断题</option>
+                  <option value="fill">交互式填空题</option>
+                  <option value="calc">计算/命名/简答大题</option>
+                </select>
+              </label>
+              <label class="filter-item">
+                <span>来源</span>
+                <select id="filterSource">
+                  <option value="all">全部来源</option>
+                  <option value="exam1">期末经典真题一</option>
+                  <option value="exam2">期末经典真题二</option>
+                  <option value="exam3">期末经典真题三</option>
+                  <option value="exam4">期末经典真题四</option>
+                  <option value="chapter">各章小试牛刀与例题</option>
+                  <option value="midterm">期中复习精练</option>
+                </select>
+              </label>
+              <label class="filter-item">
+                <span>状态</span>
+                <select id="filterStatus">
+                  <option value="all">全部题目</option>
+                  <option value="must">🔥 仅考纲必考</option>
+                  <option value="unmastered">未掌握</option>
+                  <option value="mistakes">错题本中</option>
+                  <option value="bookmarks">已收藏</option>
+                </select>
+              </label>
+            </div>
+            <div class="toolbar-actions">
+              <div class="practice-counter" id="practiceCounter">0 / 0</div>
+              <button class="btn-soft-sm" id="btnToggleFillMode" title="切换填空题作答模式">✍️ 填空：输入判分</button>
+              <button class="btn-soft-sm" id="btnShufflePractice" title="随机打乱当前题列">🔀 随机乱序</button>
+              <button class="btn-soft-sm" id="btnToggleSheet" title="展开/收起答题卡">🗂️ 答题卡</button>
+            </div>
+          </div>
+
+          <div class="answer-sheet-drawer" id="answerSheetDrawer" style="display:none;">
+            <div class="sheet-head">
+              <span>快速跳转答题卡（绿=已掌握 / 红=错题 / 蓝=当前）</span>
+              <button class="btn-ghost-sm" id="btnCloseSheet">收起</button>
+            </div>
+            <div class="sheet-grid" id="answerSheetGrid"></div>
+          </div>
+
+          <div id="practiceStage"></div>
+
+          <div class="practice-nav-bar" id="practiceNavBar">
+            <button class="btn-nav" id="btnPrevQ">← 上一题</button>
+            <div class="kbd-hints">
+              <span><kbd>←</kbd><kbd>→</kbd> 切题</span>
+              <span><kbd>A</kbd>-<kbd>D</kbd> 单选</span>
+              <span><kbd>T</kbd>/<kbd>F</kbd> 判断</span>
+              <span><kbd>Enter</kbd> 看解析</span>
+              <span><kbd>M</kbd> 已掌握</span>
+            </div>
+            <button class="btn-nav primary" id="btnNextQ">下一题 →</button>
+          </div>
+        </section>
+
+        <!-- View 4: Mock Exam Room -->
+        <section class="view" id="view-exam">
+          <div id="examSetup">
+            <div class="exam-hero">
+              <h2>🧪 无机及分析化学 · 期末全真模拟考场</h2>
+              <p>选择任意一套历年本科期末经典真题整卷实战，或一键按期末题型配比随机组卷。交卷后自动批改全部单选、判断与填空，并为计算大题提供分步采分清单供精准自评。</p>
+            </div>
+            <div class="exam-mode-grid" id="examModeGrid"></div>
+          </div>
+          <div id="examActive" style="display:none;"></div>
+        </section>
+
+        <!-- View 5: Flashcards -->
+        <section class="view" id="view-flashcard">
+          <div class="fc-toolbar">
+            <div class="filter-row">
+              <label class="filter-item">
+                <span>章节</span>
+                <select id="fcChapterFilter"></select>
+              </label>
+              <label class="filter-item">
+                <span>卡片类型</span>
+                <select id="fcTagFilter">
+                  <option value="all">全部卡片</option>
+                  <option value="核心概念">核心概念</option>
+                  <option value="必背公式">必背公式</option>
+                  <option value="易错辨析">易错辨析</option>
+                  <option value="命名与规律">命名与规律</option>
+                </select>
+              </label>
+            </div>
+            <div class="toolbar-actions">
+              <span class="practice-counter" id="fcCounter">0 / 0</span>
+              <button class="btn-soft-sm" id="btnFcShuffle">🔀 随机抽背</button>
+            </div>
+          </div>
+          <div id="flashcardStage"></div>
+        </section>
+
+        <!-- View 6: Mistakes & Bookmarks -->
+        <section class="view" id="view-mistakes">
+          <div class="mistakes-header">
+            <div class="subtabs">
+              <button class="subtab active" data-msub="mistakes">❌ 错题本 (<span id="mTabErrCount">0</span>)</button>
+              <button class="subtab" data-msub="bookmarks">⭐ 重点收藏 (<span id="mTabBmCount">0</span>)</button>
+            </div>
+            <button class="btn-primary-sm" id="btnPracticePool">🎯 立即刷当前列表</button>
+          </div>
+          <div id="mistakesList" class="mistakes-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
